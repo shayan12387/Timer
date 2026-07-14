@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>World clock</title>
+
+        <style>
+
+            body {
+                background-color: rgb(32, 32, 32);
+            }
+            .main {
+                display: flex;
+                
+                justify-content: center;
+                margin-top: 70px;
+            }
+            .searchclock {
+                width: 600px;
+                height: 30px;
+                padding: 15px;
+                border-radius: 40px;
+                font-size: 16px;
+                display: block;
+                background-color: rgb(27, 24, 32);
+                color: rgb(219, 216, 216);
+               border: solid;
+                border-color:rgb(0, 191, 255)
+            }
+
+            .submite {
+                width: 60px;
+                height: 60px;
+                display: flex;
+                justify-content: center;
+                margin-top: 2px;
+                margin-left: 10px;
+                border-radius: 40px;
+                padding:13px;
+                background-color: rgb(27, 24, 32);
+                
+
+            }
+            
+
+            .box {
+                border: solid rgb(80, 209, 194);
+                width: 700px;
+                height: 100px;
+                margin-top: 40px;
+                margin-left: 450px;
+                border-radius: 20px
+        
+                ;
+            }
+
+            .clocknumber {
+                color: rgb(219, 218, 218);
+                display: flex;
+                justify-content: center;
+                margin-top: 12px;
+                font-size: 60px;
+                font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            }
+            
+
+        </style>
+    </head>
+    <body>
+        <div class="main">
+        <input id = "searchclock"  class="searchclock" placeholder="Type the name of the continent followed by the City with a slash. example: Asia/Dubai ">
+        <button onclick = "saveinput()" id="submite" class="submite"><img src="magnifying-glass.png"></button>
+        
+        </div>
+        <div class="box"><div id = timebox class="clocknumber"></div></div>
+        <div style="color: rgb(196, 196, 196); position:absolute;   bottom: 10px;       /* 3. Locks it 10px from the bottom edge */
+    left: 10px; ">Shayan.S</div>
+        <script>
+        console.log(Intl.supportedValuesOf('timeZone'));
+        
+        let selectedLocation = 'America/Glace_Bay';
+        
+        function saveinput(){
+        const inputElement = document.getElementById("searchclock");
+        selectedLocation = inputElement.value.trim(); 
+    
+    // Immediately update the clock face so the user doesn't have to wait up to 1 second
+         updateTime(); }
+
+        function updateTime() {
+            const now = new Date();
+            
+            // Format options
+            const options = {
+                timeZone: selectedLocation, // Change this to your target region
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: true // Set to false for 24-hour format
+            };
+        const formatter = new Intl.DateTimeFormat('en-US', options);
+            document.getElementById('timebox').innerText = formatter.format(now);
+
+
+            try {
+        const formatter = new Intl.DateTimeFormat('en-US', options);
+        document.getElementById('timebox').innerText = formatter.format(now);
+    } catch (error) {
+        // Fallback in case the user types an invalid timezone
+        console.warn("Invalid timezone entered:", selectedLocation);
+    }
+        }
+
+
+        updateTime();
+        setInterval(updateTime, 1000);
+   </script>
+    </body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stopwatch Component</title>
+
+  <style>
+
+    body {
+        background-color: rgb(21, 18, 31);
+        margin-bottom:500px ;
+        font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif
+    }
+    .clock {
+        display: flex;
+        justify-content: center;
+        margin-top : 70px;
+        font-size:150px;
+        color:rgb(217, 215, 215);
+        
+
+    }
+    .buts {
+       
+        display:flex;
+        align-items: normal;
+        justify-content: center;
+        margin-top: 50px;
+        
+
+    }
+
+    .start , .reset , .stop , .lap{
+        background-color: rgb(130, 125, 120);
+        font-size: 30px;
+        margin: 10px;
+        padding: 15px;
+        color: rgb(21, 18, 31);
+        border: none;
+        border-radius: 100px;
+        height: 120px;
+        width: 120px;
+        font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    }
+
+    .lap-time {
+        display: flex;
+       flex-direction: column;
+       align-items: center;
+        margin-top: 80px;
+        font-size: 30px;
+        color: white;
+        
+
+      
+
+    }
+  </style>
+    </head>
+
+    <body>
+        
+        <div id = "clock" class="clock"><div id="hours">00</div> : <div id="minutes">00</div> : <div id="seconds">00</div></div>
+        <div class="buts">
+        <button onclick = "start_timer()" class="start">Start</button>
+        <button onclick = "stop()"  class="stop">Stop</button>
+        <button onclick = "reset()" class="reset">Reset</button>
+        <button onclick = "show_lab_time()"class="lap">Lap</button>
+
+        
+        </div>
+
+        <div id = "lap-time" class="lap-time"></div>
+
+         <div style="color: rgb(196, 196, 196); position:absolute;   bottom: 10px;       /* 3. Locks it 10px from the bottom edge */
+    left: 10px; ">Shayan.S</div>
+    </body>
+
+    <script>
+        
+        let seconds = 0 
+        let minutes = 0
+        let hours = 0  
+        let lapNumber = 1;
+        function start_timer(){
+         
+        timer = setInterval(() => {
+
+      seconds++;
+      document.getElementById("seconds").textContent = seconds;
+    
+     
+      if (seconds === 60 ) {
+        seconds = 0 
+        minutes ++;
+       
+        document.getElementById("minutes").textContent = minutes;
+      }
+      if (minutes === 60){
+       minutes = 0 
+        hours ++;
+        
+        document.getElementById("hours").textContent = hours;
+      }
+       
+     }, 1000);
+    }
+    function stop(){
+
+        clearInterval(timer);
+         
+    }
+    function reset(){
+     clearInterval(timer);
+     seconds = 0 
+     minutes = 0
+     hours = 0  
+     document.getElementById("seconds").textContent = seconds;
+     document.getElementById("minutes").textContent = minutes;
+     document.getElementById("hours").textContent = hours;
+     document.getElementById("lap-time").textContent = ""
+    }
+
+    function show_lab_time(){
+     const lap = document.createElement("p");
+       
+    lap.textContent =
+        ` Recorded time #${lapNumber}:  ${String(hours).padStart(2, "0")}:` +
+        `${String(minutes).padStart(2, "0")}:` +
+        `${String(seconds).padStart(2, "0" )} `    
+
+     document.getElementById("lap-time").appendChild(lap);
+     lapNumber ++;
+
+    }
+
+     
+    </script>
+</html>

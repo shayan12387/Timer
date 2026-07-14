@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Timer</title>
+        <style>
+            body {
+                margin-top: 20px;
+              font-family :Cambria, Cochin, Georgia, Times, 'Times New Roman', serif  ;
+                font-size:  40px;
+                background-color: #110e14;
+                color: white;
+            }
+            h1 {
+                display: block;
+                justify-content: center;
+                
+              
+            }
+            p {
+                font-size: 40px;
+            }
+            .seconds {
+                -webkit-appearance: none;
+                -moz-appearance: none;
+               appearance: none;
+                width: 200px;
+                height: 50px;
+                padding: 10px 15px;
+                font-size: 16px;
+                color: #000000;
+                background-color: #fff;
+                border: 4px solid #007BFF;
+                border-radius: 30px;
+                cursor: pointer;
+  
+  /* Adding a custom dropdown arrow using a background image */
+                background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='50'><polygon points='0,0 100,0 50,50' style='fill:%23007BFF;'/></svg>");
+                background-repeat: no-repeat;
+                background-position: right 15px center;
+                background-size: 12px;}
+
+            .secondsdiv {
+                display: flex;
+                justify-content: center;
+                margin-top: 100px;
+                
+            }
+
+            .arrow {
+                width: 30px;
+                height: 30px;
+                margin-left: 10px;
+                margin-right: 10px;
+                margin-top: 10px;
+            }
+
+            .minutesdiv {
+                display: flex;
+                justify-content: center;
+                margin-top: 70px;
+            }
+
+            .hoursdiv {
+                display: flex;
+                justify-content: center;
+                margin-top: 70px;
+                margin-left: 40px;
+            }
+
+
+            .start {
+                background-color: #007BFF;
+                width: 120px;
+                height: 40px;
+                border: none;
+                border-radius: 7px;
+                font-size: 20px;
+                font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+                
+            }
+            .butdiv {
+               display: flex;
+                justify-content: center; 
+                margin-top: 60px ;
+            }
+
+            .clock {
+                display: flex;
+                justify-content: center;
+                margin-top: 80px;
+                font-size: 100px;
+                font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+                
+            }
+
+            .set {
+                 background-color: #da4343;
+                width: 120px;
+                height: 40px;
+                border: none;
+                border-radius: 7px;
+                font-size: 20px;
+                font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+                margin-right: 20px;
+
+            }
+            .stop {
+                background-color: #dce0df;
+                width: 120px;
+                height: 40px;
+                border: none;
+                border-radius: 7px;
+                font-size: 20px;
+                font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+                
+                
+                
+            }
+
+            .stopbut {
+                display:flex;
+                justify-content: center;
+                margin-top: 40px;
+            }
+
+            
+        </style>
+    </head>
+    <body>
+     
+       
+       <div class="secondsdiv"> 
+       Set seconds  <img src="right-arrow (3).png"   class="arrow" >
+       <select name="seconds" id="seconds" class="seconds"  >
+        <option value="0">0</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+        <option value="7">7</option>
+        <option value="8">8</option>
+        <option value="9">9</option>
+        <option value="10">10</option>
+        <option value="11">11</option>
+        <option value="12">12</option>
+        <option value="13">13</option>
+        <option value="14">14</option>
+        <option value="15">15</option>
+        <option value="16">16</option>
+        <option value="17">17</option>
+        <option value="18">18</option>
+        <option value="19">19</option>
+        <option value="20">20</option>
+        <option value="21">21</option>
+        <option value="22">22</option>
+        <option value="23">23</option>
+        <option value="24">24</option>
+        <option value="25">25</option>
+        <option value="26">26</option>
+        <option value="27">27</option>
+        <option value="28">28</option>
+        <option value="29">29</option>
+        <option value="30">30</option>
+        <option value="31">31</option>
+        <option value="32">32</option>
+        <option value="33">33</option>
+        <option value="34">34</option>
+        <option value="35">35</option>
+        <option value="36">36</option>
+        <option value="37">37</option>
+        <option value="38">38</option>
+        <option value="39">39</option>
+        <option value="40">40</option>
+        <option value="41">41</option>
+        <option value="42">42</option>
+        <option value="43">43</option>
+        <option value="44">44</option>
+        <option value="45">45</option>
+        <option value="46">46</option>
+        <option value="47">47</option>
+        <option value="48">48</option>
+        <option value="49">49</option>
+        <option value="50">50</option>
+        <option value="51">51</option>
+        <option value="52">52</option>
+        <option value="53">53</option>
+        <option value="54">54</option>
+        <option value="55">55</option>
+        <option value="56">56</option>
+        <option value="57">57</option>
+        <option value="58">58</option>
+        <option value="59">59</option>
+        <option value="60">60</option>
+        </select> 
+        </div>
+
+        <div class="minutesdiv"> 
+       Set minutes  <img src="right-arrow (3).png"   class="arrow" >
+       <select name="seconds" id="minutes" class="seconds"  >
+        <option value="0">0</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+        <option value="7">7</option>
+        <option value="8">8</option>
+        <option value="9">9</option>
+        <option value="10">10</option>
+        <option value="11">11</option>
+        <option value="12">12</option>
+        <option value="13">13</option>
+        <option value="14">14</option>
+        <option value="15">15</option>
+        <option value="16">16</option>
+        <option value="17">17</option>
+        <option value="18">18</option>
+        <option value="19">19</option>
+        <option value="20">20</option>
+        <option value="21">21</option>
+        <option value="22">22</option>
+        <option value="23">23</option>
+        <option value="24">24</option>
+        <option value="25">25</option>
+        <option value="26">26</option>
+        <option value="27">27</option>
+        <option value="28">28</option>
+        <option value="29">29</option>
+        <option value="30">30</option>
+        <option value="31">31</option>
+        <option value="32">32</option>
+        <option value="33">33</option>
+        <option value="34">34</option>
+        <option value="35">35</option>
+        <option value="36">36</option>
+        <option value="37">37</option>
+        <option value="38">38</option>
+        <option value="39">39</option>
+        <option value="40">40</option>
+        <option value="41">41</option>
+        <option value="42">42</option>
+        <option value="43">43</option>
+        <option value="44">44</option>
+        <option value="45">45</option>
+        <option value="46">46</option>
+        <option value="47">47</option>
+        <option value="48">48</option>
+        <option value="49">49</option>
+        <option value="50">50</option>
+        <option value="51">51</option>
+        <option value="52">52</option>
+        <option value="53">53</option>
+        <option value="54">54</option>
+        <option value="55">55</option>
+        <option value="56">56</option>
+        <option value="57">57</option>
+        <option value="58">58</option>
+        <option value="59">59</option>
+        <option value="60">60</option>
+        </select> 
+        </div>
+
+        <div class="hoursdiv"> 
+       Set hours  <img src="right-arrow (3).png"   class="arrow" >
+       <select name="seconds" id="hours" class="seconds"  >
+        <option value="0">0</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+        <option value="7">7</option>
+        <option value="8">8</option>
+        <option value="9">9</option>
+        <option value="10">10</option>
+        <option value="11">11</option>
+        <option value="12">12</option>
+        <option value="13">13</option>
+        <option value="14">14</option>
+        <option value="15">15</option>
+        <option value="16">16</option>
+        <option value="17">17</option>
+        <option value="18">18</option>
+        <option value="19">19</option>
+        <option value="20">20</option>
+        <option value="21">21</option>
+        <option value="22">22</option>
+        <option value="23">23</option>
+        <option value="24">24</option>
+        <option value="25">25</option>
+        <option value="26">26</option>
+        <option value="27">27</option>
+        <option value="28">28</option>
+        <option value="29">29</option>
+        <option value="30">30</option>
+        <option value="31">31</option>
+        <option value="32">32</option>
+        <option value="33">33</option>
+        <option value="34">34</option>
+        <option value="35">35</option>
+        <option value="36">36</option>
+        <option value="37">37</option>
+        <option value="38">38</option>
+        <option value="39">39</option>
+        <option value="40">40</option>
+        <option value="41">41</option>
+        <option value="42">42</option>
+        <option value="43">43</option>
+        <option value="44">44</option>
+        <option value="45">45</option>
+        <option value="46">46</option>
+        <option value="47">47</option>
+        <option value="48">48</option>
+        <option value="49">49</option>
+        <option value="50">50</option>
+        <option value="51">51</option>
+        <option value="52">52</option>
+        <option value="53">53</option>
+        <option value="54">54</option>
+        <option value="55">55</option>
+        <option value="56">56</option>
+        <option value="57">57</option>
+        <option value="58">58</option>
+        <option value="59">59</option>
+        <option value="60">60</option>
+        </select> 
+        </div>
+
+      <div class = "butdiv">
+        <button onclick = "GetSeconds()
+        Getminutes()
+        Gethours()
+        stop()
+        " class="set">Set</button>
+        <button onclick = "Start()"class="start">Start</button>
+        </div>
+
+
+        <div id = "clock" class="clock"><div id="hour">00</div> : <div id="minute">00</div> : <div id="second">00</div></div>
+        <div class="stopbut">
+        <button onclick = "stop()"class="stop">Stop</button>
+         </div>
+
+
+
+         <div id="timeout-overlay" style="
+            display: none; 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100vw; 
+            height: 100vh; 
+            background-color: #111; 
+            color: #42d57b; 
+            justify-content: center; 
+            align-items: center; 
+            font-size: 100px; 
+            font-family: cursive;
+            vector-effect: non-rotation;
+            font-weight: bold;
+            z-index: 9999;
+">
+    Time is up! <img src="notification.png" style="
+    width: 70px;
+    height: 70px;
+    margin-left: 20px;
+    ">
+</div>
+       
+ <div style="color: rgb(196, 196, 196); position:absolute;   bottom: 10px;       /* 3. Locks it 10px from the bottom edge */
+    left: 10px; ">Shayan.S</div>
+    </body>
+
+    <script>
+        const ringSound = new Audio('Record (online-voice-recorder.com) (3).mp3');
+       let zeros = 0
+
+        function GetSeconds() {
+
+        const dropdown = document.getElementById("seconds");
+        const selectedValue = dropdown.value;
+        console.log(selectedValue);
+        document.getElementById("second").innerHTML = selectedValue
+    }
+
+      function Getminutes() {
+        const dropdown = document.getElementById("minutes");
+        const selectedValue = dropdown.value;
+        console.log(selectedValue);
+        document.getElementById("minute").innerHTML = selectedValue
+      }
+
+      function Gethours() {
+        const dropdown = document.getElementById("hours");
+        const selectedValue = dropdown.value;
+        console.log(selectedValue);
+        document.getElementById("hour").innerHTML = selectedValue
+      }
+
+      function Start(){
+        
+        let seconds = parseInt(document.getElementById("second").textContent);
+        let minutes = parseInt(document.getElementById("minute").textContent);
+        let hours = parseInt(document.getElementById("hour").textContent);
+      timer = setInterval(() => {
+      seconds--;
+      if (seconds < 0) {
+      
+       minutes --;
+       seconds = 59  
+        
+      
+        
+      }
+
+      if (minutes < 0 ){
+        minutes = 59 
+        hours --;
+      }
+
+      if (seconds === 0  && minutes === 0  && hours === 0 ) {
+
+        clearInterval(timer);
+
+        const overlay = document.getElementById("timeout-overlay");
+    overlay.style.display = "flex";
+
+    // 4. Keep it on screen for exactly 5 seconds, then hide it
+    setTimeout(() => {
+        overlay.style.display = "none";
+    }, 5000);
+
+    ringSound.play()
+        
+      
+      }
+
+       
+
+      
+      document.getElementById("second").textContent = seconds;
+      document.getElementById("minute").textContent = minutes;
+      document.getElementById("hour").textContent = hours;
+    },1000);
+
+
+
+   
+
+     
+      
+    
+    }
+    function set(){
+        clearInterval(timer);
+        let seconds = document.getElementById("second").textContent
+      timer = setInterval(() => {
+
+      seconds--;
+      document.getElementById("second").textContent = seconds;}
+      ,1000)
+
+      if(seconds === 0){
+
+      }
+      clearInterval(timer);
+    }
+
+      function stop(){
+
+        clearInterval(timer);
+         
+    }
+
+
+
+       
+    </script>
+</html>
